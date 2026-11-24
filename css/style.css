@@ -1,30 +1,42 @@
 /* ============================================================
-   实验六 · 起始样式表（css/style.css）
+   通用样式表（css/style.css）—— 所有页面共用
    ------------------------------------------------------------
-   1–4 分区是第八章的成果，本次【不需要改动】；
-   今天只做 5、6 分区（TODO），并新增 7、8 分区。
+   主题：「战火纷飞 · 三分天下」
+   调色板：
+   ─ 暗夜墨色 #17110b   页面底色
+   ─ 羊皮卷暗底 #211912 / #2a2013 / #3d2314   卡片、侧栏、表格
+   ─ 竹简泛黄 #e8dcc4   正文文字
+   ─ 鎏金 #e2a75e       标题、链接、点缀
+   ─ 烽火红 #b91c1c / #8f1414   悬停、当前页、分隔线
+   ─ 烽火橙 #ff9d4d     小按钮文字
+   ------------------------------------------------------------
+   引用顺序：每个页面先引本文件（通用），再引自己的页面样式
+   （index.css / new.css / class.css / about.css / hero.css）
    ============================================================ */
 
-/* ===== 1. 全局 ===== */
+/* ===== 1. 全局：底色、文字、版心 ===== */
 body {
-    font-family: "微软雅黑", Arial, sans-serif;
-    color: #333;
-    background: #f5f6f7;
-    line-height: 1.6;
-}
-/* 居中样式 */
-body {
-    font-family: "Microsoft YaHei", Arial, sans-serif;
-    max-width: 900px;
+    font-family: "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+    color: #e8dcc4;                     /* 竹简泛黄：正文文字 */
+    background: #17110b;                /* 暗夜墨色：页面底色 */
+    line-height: 1.8;
+    max-width: 900px;                   /* 窄栏版心，内容居中 */
     margin: 0 auto;
     padding: 20px;
-    line-height: 1.8;
 }
 
+/* ===== 2. 标题：鎏金字 + 烽火红装饰 ===== */
 h1 {
-    color: #e2a75e;
-    border-bottom: 3px solid #e2a75e;
+    color: #e2a75e;                     /* 鎏金 */
+    border-bottom: 3px solid #b91c1c;   /* 烽火红下划线 */
     padding-bottom: 8px;
+}
+
+h2 {
+    color: #e2a75e;
+    border-left: 4px solid #b91c1c;     /* 烽火红侧标 */
+    padding-left: 10px;
+    margin-top: 40px;
 }
 
 caption {
@@ -32,40 +44,44 @@ caption {
     padding: 6px 0;
 }
 
-/* ===== 2. 表格 ===== */
-table {
-    border-collapse: collapse;
-    width: 100%;
+/* ===== 3. 导航：竹简浅字，悬停/当前页烽火红 ===== */
+.nav {
+    list-style: none;                   /* 去圆点 */
+    overflow: hidden;                   /* 清浮动 */
+    padding-left: 0;
 }
 
-th,
-td {
-    border: 1px solid #bbb;
-    padding: 8px 12px;
-    text-align: left;
+.nav li {
+    float: left;                        /* 横排 */
+    width: 120px;
 }
 
-th {
-    background: #eef2f7;
+.nav a {
+    display: block;                     /* 整块可点，热区更高 */
+    text-decoration: none;
+    text-align: center;
+    padding: 10px 0;
+    color: #e8dcc4;                     /* 竹简浅字 */
 }
 
-tbody tr:nth-child(even) {
-    background: #fafbfc;
+.nav a:visited { color: #b3a488; }      /* 已访问：褪色竹简 */
+.nav a:hover  { background: #b91c1c; color: #fff; }   /* 烽火红 */
+.nav a:active { background: #8f1414; color: #fff; }
+
+.nav .active a {                        /* 当前页常亮 */
+    background: #8f1414;
+    color: #fff;
 }
 
-tfoot td {
-    color: #777;
-    font-size: 13px;
-}
-
-/* ===== 3. 版心卡片 ===== */
+/* ===== 4. 版心卡片与表单容器 ===== */
 .container {
     width: 920px;
     margin: 0 auto;
-    background: #fff;
+    background: #211912;                /* 羊皮卷暗底 */
+    border: 1px solid #3f2d1b;          /* 暗金细边框 */
     padding: 24px;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);   /* 夜色投影 */
 }
 
 fieldset {
@@ -73,254 +89,93 @@ fieldset {
     padding: 12px 16px;
 }
 
-/* ===== 4. 导航 ===== */
-.nav {
-    list-style: none;
-    overflow: hidden;
-    padding-left: 0;
+/* ===== 5. 表格：暗金线框 + 斑马纹（普通表格与 .spec 共用） ===== */
+table {
+    border-collapse: collapse;          /* 相邻边框合并成一条线 */
+    width: 100%;
 }
 
-.nav li {
-    float: left;
-    width: 120px;
+th,
+td {
+    border: 1px solid #46331f;          /* 暗金线框 */
+    padding: 8px 12px;
+    text-align: left;
 }
 
-.nav a {
-    display: block;
-    text-decoration: none;
-    text-align: center;
-    padding: 8px 0;
+th {
+    background: #312313;                /* 表头/行表头：暗羊皮卷底 */
+    color: #e8dcc4;
 }
 
-.nav a:link {
-    color: #333;
+tbody tr:nth-child(even) {              /* 偶数行浅底 = 斑马纹 */
+    background: #2a2013;
 }
 
-.nav a:visited {
-    color: #555;
+tbody tr:hover {                        /* 悬停行提亮 */
+    background: #3d2314;
 }
 
-.nav a:hover {
-    background: #e2a75e;
-    color: #fff;
+tfoot td {
+    color: #a89877;                     /* 表尾弱化 */
+    font-size: 13px;
 }
 
-.nav a:active {
-    background: #e2a75e;
-    color: #fff;
-}
-
-/* ===== 班级新闻news.html =====*/
-.wrap {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 20px;
-    background: #fff;
-    min-height: 90vh;
-}
-
-h1 {
+/* 武将档案表增强：表头鎏金字 */
+.spec thead th {
+    background: #3d2314;
     color: #e2a75e;
 }
 
-hr {
-    border: none;
-    border-top: 2px solid #dbe7fe;
-    margin: 12px 0 20px;
-}
-
-/* 目录：本页核心是锚点跳转 */
-.toc {
-    background: #f3f4f6;
-    border-left: 4px solid #e2a75e;
-    padding: 12px 20px;
-}
-
-.toc a {
-    color: #e2a75e;
-    text-decoration: none;
-    margin-right: 12px;
-}
-
-.toc a:hover {
-    text-decoration: underline;
-}
-
-h2 {
-    color: #e2a75e;
-    margin-top: 40px;
-}
-
-article p {
-    line-height: 1.8;
-}
-
-/* 定义列表：dt 术语 + dd 描述 */
-dt {
-    font-weight: bold;
-    margin-top: 12px;
-    color: #111827;
-}
-
-dd {
-    margin: 4px 0 4px 24px;
-    line-height: 1.7;
-    color: #374151;
-}
-
-/* 图片链接（缩略图点击放大） */
-a.thumb img {
-    width: 240px;
-    height: 160px;
-    object-fit: cover;
-    border: 1px solid #cbd5e1;
-}
-
-.back {
-    margin-top: 48px;
-    padding-top: 12px;
-    border-top: 1px solid #e5e7eb;
-    font-size: 14px;
-}
-
-.back a {
-    color: #e2a75e;
-    margin-right: 16px;
-}
-
-/* ===== 4.1 导航升级 ===== */
-.nav a {
-    display: block;
-    padding: 10px 0;
-    /* 热区变高，hover 才明显 */
-}
-
-.nav .active a {
-    /* 当前页常亮 */
-    background: #e2a75e;
-    color: #fff;
-}
-
-/* ============================================================
-   以下为第九章实验 TODO 区
-   ============================================================ */
-
-/* ===== 5. 电子相册 ===== */
-/* TODO B2：#album 去圆点 + 居中；li 行内块 + 定宽 + 顶对齐；
-   .ph 色块高 80px 圆角；ph1~ph8 八种底色；#album a 四态 */
-/* 在这里写代码 */
-/* ===== 5. 电子相册 ===== */
-#album {
-    list-style: none;
-    padding-left: 0;
-    text-align: center;
-    /* 让行内块整体居中 */
-}
-
-#album li {
+/* ===== 6. 四大势力小标签（沿用三国杀官方势力配色） ===== */
+.tag {
     display: inline-block;
-    /* 不脱流、能设宽高 */
-    width: 120px;
-    margin: 8px;
-    vertical-align: top;
-    /* 内容不齐时顶对齐 */
+    width: 24px;
+    text-align: center;
+    color: #fff;
+    border-radius: 4px;
+    margin-right: 6px;
+    font-size: 13px;
 }
 
-.ph {
-    /* "照片"色块 */
-    height: 80px;
-    border-radius: 6px;
-    margin-bottom: 4px;
+.tag.wei { background: #1e40af; }   /* 魏：藏蓝 */
+.tag.shu { background: #dc2626; }   /* 蜀：赤红 */
+.tag.wu  { background: #16a34a; }   /* 吴：翠绿 */
+.tag.qun { background: #d97706; }   /* 群：土黄 */
+
+/* ===== 7. 返回顶部小按钮（index / hero 共用） ===== */
+.back-top {
+    text-align: center;
+    margin: 0 0 16px;
 }
 
-.ph1 {
-    background: #e2a75e;
-}
-
-.ph2 {
-    background: #059669;
-}
-
-.ph3 {
-    background: #dc2626;
-}
-
-.ph4 {
-    background: #d97706;
-}
-
-.ph5 {
-    background: #7c3aed;
-}
-
-.ph6 {
-    background: #0e7490;
-}
-
-.ph7 {
-    background: #be185d;
-}
-
-.ph8 {
-    background: #4d7c0f;
-}
-
-#album a {
+.back-top a {
+    display: inline-block;
+    padding: 5px 16px;
+    border: 1px solid #e2a75e;          /* 鎏金描边圆角胶囊 */
+    border-radius: 16px;
+    color: #ff9d4d;                     /* 烽火橙 */
     text-decoration: none;
-    color: #333;
-    font-size: 14px;
+    font-size: 13px;
 }
 
-#album a:visited {
-    color: #999;
-}
+.back-top a:hover { background: #3d2314; }   /* 悬停暗金底 */
 
-#album a:hover {
-    color: #dc2626;
-}
-
-/* ===== 6. 参数表 ===== */
-/* TODO C：.spec 沿用全局表格线；thead 底色；tbody 悬停行 */
-/* 提示：全局 table 已有 collapse 和 td 边框，这里只补差异部分 */
-/* 在这里写代码 */
-.spec { border-collapse: collapse; width: 100%; }
-.spec th, .spec td { border: 1px solid #bbb; padding: 8px 12px; }
-.spec thead th { background: #eef2f7; }
-.spec tbody tr:nth-child(even) { background: #fafbfc; }
-.spec tbody tr:hover { background: #fff7e6; }   /* 悬停行 */
-
-/* ===== 7. 表单排版 ===== */
-/* TODO D：.order 行容器；label 浮动定宽右对齐；
-   input/select 定宽；:focus 高亮；submit 按钮三件套 */
-/* 在这里写代码 */
-.order { overflow: hidden; margin: 7px 0; }
-.order label {
-    float: left;
-    width: 80px;
-    text-align: right;        /* 冒号成一条竖线 */
-}
-.order input, .order select {
-    float: left;
-    width: 180px;
-    margin-left: 10px;
-}
-.order input:focus, .order select:focus {
-    background: #e7f1f3;
-    border: 1px solid #e2a75e;
-}
+/* ===== 8. 通用提交按钮 ===== */
 form button[type="submit"] {
-    background: #e2a75e; color: #fff;
-    border: none; border-radius: 4px;
-    padding: 8px 20px; cursor: pointer;
+    background: #e2a75e;                /* 鎏金 */
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 20px;
+    cursor: pointer;
 }
-form button[type="submit"]:hover { background: #e2a75e; }
 
-/* ===== 8. 主页布局 ===== */
-/* TODO E：main 左浮动 640px；aside 右浮动 220px + 底色圆角；
-   footer clear:both 居中 */
-/* 在这里写代码 */
-main { float: left;  width: 640px; }
-aside { float: right; width: 220px; background: #f0f4f8;
-        border-radius: 8px; padding: 12px; }
-footer { clear: both; text-align: center; color: #888;
-         padding: 16px 0; }
+form button[type="submit"]:hover { background: #c9963f; }
+
+/* ===== 9. 页脚 ===== */
+footer {
+    clear: both;                        /* 清除上方浮动 */
+    text-align: center;
+    color: #a89877;
+    padding: 16px 0;
+}
