@@ -1,9 +1,9 @@
-/* ============================================================
+/*
    index.html · 主页专属样式（css/index.css）
    只放武将志首页独有的样式；通用配色与导航见 style.css
    内容：主页两栏布局 / 电子相册 / 全屏查看 / 投票区
    引用顺序：style.css → index.css
-   ============================================================ */
+ */
 
 /* ===== 1. 主页布局：main 左栏 + aside 右栏（仅本页需要两栏） ===== */
 main {
@@ -22,9 +22,8 @@ aside {
 
 /* ===== 2. 电子相册：缩略图 + 势力占位底色 ===== */
 #album {
-    list-style: none;
-    padding-left: 0;
     text-align: center;                 /* 让行内块整体居中 */
+    /* 去圆点、去缩进由 style.css「公用列表重置」提供 */
 }
 
 #album li {
@@ -35,12 +34,13 @@ aside {
     position: relative;                 /* 作为悬停预览图的定位基准 */
 }
 
-/* 图片加载失败时的势力底色（ph1~ph8） */
+/* 图片加载失败时的势力底色（ph1~ph8）
+   前四个势力色改用 style.css 的 :root 变量，避免色值写三遍 */
 .ph { height: 80px; border-radius: 6px; margin-bottom: 4px; }
-.ph1 { background: #1e40af; }   /* 魏：藏蓝 */
-.ph2 { background: #dc2626; }   /* 蜀：赤红 */
-.ph3 { background: #16a34a; }   /* 吴：翠绿 */
-.ph4 { background: #d97706; }   /* 群：土黄 */
+.ph1 { background: var(--wei); }   /* 魏：藏蓝 */
+.ph2 { background: var(--shu); }   /* 蜀：赤红 */
+.ph3 { background: var(--wu); }    /* 吴：翠绿 */
+.ph4 { background: var(--qun); }   /* 群：土黄 */
 .ph5 { background: #7c3aed; }
 .ph6 { background: #0e7490; }
 .ph7 { background: #be185d; }
@@ -55,11 +55,9 @@ aside {
     display: block;
 }
 
-/* 相册下方武将名链接 */
+/* 相册下方武将名链接（鎏金色、去下划线由 style.css「公用链接」提供） */
 #album a {
-    text-decoration: none;
-    color: #e2a75e;             /* 鎏金 */
-    font-size: 14px;
+    font-size: 14px;            /* 仅本页字号不同 */
 }
 #album a:visited { color: #b3a488; }
 #album a:hover { color: #ff9d4d; }   /* 悬停烽火橙 */
@@ -119,18 +117,15 @@ aside {
     color: #e2a75e;                     /* 鎏金说明文字 */
 }
 
+/* 关闭链接：悬停下划线由 style.css「公用链接」提供 */
 .viewer a { color: #ff9d4d; margin-left: 10px; text-decoration: none; }
-.viewer a:hover { text-decoration: underline; }
 
 /* ===== 5. 武将人气投票区（覆盖 style.css 的旧表单排版） ===== */
 .order {
     max-width: 920px;
     margin: 20px auto;
     padding: 18px 24px;
-    background: #211912;                /* 羊皮卷暗底卡片 */
-    border: 1px solid #3f2d1b;
-    border-radius: 8px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    /* 底色 / 边框 / 圆角 / 投影由 style.css「公用卡片」提供 */
 }
 
 /* 标签：行内横排，与输入框同一行，冒号对齐 */

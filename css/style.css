@@ -1,7 +1,6 @@
-/* ============================================================
-   通用样式表（css/style.css）—— 所有页面共用
-   ------------------------------------------------------------
-   主题：「战火纷飞 · 三分天下」
+/* 
+    通用样式表（css/style.css）
+   主题：根据三国杀的游戏颜色设计，整体风格为暗金和橙色。
    调色板：
    ─ 暗夜墨色 #17110b   页面底色
    ─ 羊皮卷暗底 #211912 / #2a2013 / #3d2314   卡片、侧栏、表格
@@ -9,10 +8,18 @@
    ─ 鎏金 #e2a75e       标题、链接、点缀
    ─ 烽火红 #b91c1c / #8f1414   悬停、当前页、分隔线
    ─ 烽火橙 #ff9d4d     小按钮文字
-   ------------------------------------------------------------
-   引用顺序：每个页面先引本文件（通用），再引自己的页面样式
-   （index.css / new.css / class.css / about.css / hero.css）
-   ============================================================ */
+
+   引用顺序：每个页面先引通用文件style.css，再引自己的页面样式
+   （index.css / new.css / about.css / hero.css）
+    */
+
+/* ===== 0. 公用配色变量（四大势力色，全站统一在此定义） ===== */
+:root {
+    --wei: #1e40af;   /* 魏：藏蓝 */
+    --shu: #dc2626;   /* 蜀：赤红 */
+    --wu: #16a34a;    /* 吴：翠绿 */
+    --qun: #d97706;   /* 群：土黄 */
+}
 
 /* ===== 1. 全局：底色、文字、版心 ===== */
 body {
@@ -26,14 +33,19 @@ body {
 }
 
 /* ===== 2. 标题：鎏金字 + 烽火红装饰 ===== */
+/* 三级标题的鎏金色统一写*/
+h1,
+h2,
+h3 {
+    color: #e2a75e;
+}
+
 h1 {
-    color: #e2a75e;                     /* 鎏金 */
     border-bottom: 3px solid #b91c1c;   /* 烽火红下划线 */
     padding-bottom: 8px;
 }
 
 h2 {
-    color: #e2a75e;
     border-left: 4px solid #b91c1c;     /* 烽火红侧标 */
     padding-left: 10px;
     margin-top: 40px;
@@ -46,9 +58,7 @@ caption {
 
 /* ===== 3. 导航：竹简浅字，悬停/当前页烽火红 ===== */
 .nav {
-    list-style: none;                   /* 去圆点 */
     overflow: hidden;                   /* 清浮动 */
-    padding-left: 0;
 }
 
 .nav li {
@@ -56,12 +66,17 @@ caption {
     width: 120px;
 }
 
-.nav a {
+/* 主导航与下拉菜单的链接基础样式（原来两处各写一遍） */
+.nav a,
+.subnav a {
     display: block;                     /* 整块可点，热区更高 */
     text-decoration: none;
+    color: #e8dcc4;                     /* 竹简浅字 */
+}
+
+.nav a {
     text-align: center;
     padding: 10px 0;
-    color: #e8dcc4;                     /* 竹简浅字 */
 }
 
 .nav a:visited { color: #b3a488; }      /* 已访问：褪色竹简 */
@@ -77,11 +92,8 @@ caption {
 .container {
     width: 920px;
     margin: 0 auto;
-    background: #211912;                /* 羊皮卷暗底 */
-    border: 1px solid #3f2d1b;          /* 暗金细边框 */
     padding: 24px;
-    border-radius: 8px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);   /* 夜色投影 */
+    /* 底色 / 边框 / 圆角 / 投影由文末「公用卡片」统一提供 */
 }
 
 fieldset {
@@ -137,10 +149,10 @@ tfoot td {
     font-size: 13px;
 }
 
-.tag.wei { background: #1e40af; }   /* 魏：藏蓝 */
-.tag.shu { background: #dc2626; }   /* 蜀：赤红 */
-.tag.wu  { background: #16a34a; }   /* 吴：翠绿 */
-.tag.qun { background: #d97706; }   /* 群：土黄 */
+.tag.wei { background: var(--wei); }
+.tag.shu { background: var(--shu); }
+.tag.wu  { background: var(--wu); }
+.tag.qun { background: var(--qun); }
 
 /* ===== 7. 返回顶部小按钮（index / hero 共用） ===== */
 .back-top {
@@ -174,8 +186,53 @@ form button[type="submit"]:hover { background: #c9963f; }
 
 /* ===== 9. 页脚 ===== */
 footer {
-    clear: both;                        /* 清除上方浮动 */
+    clear: both;
+    margin-top: 30px;
+    padding: 15px 0 16px;
+    border-top: 1px solid #3f2d1b;
     text-align: center;
     color: #a89877;
-    padding: 16px 0;
+}
+
+.footer a {
+    margin: 0 10px;
+    /* 鎏金色、去下划线、悬停下划线见下方「公用链接」 */
+}
+
+/* ===== 10. 公用：鎏金链接（footer / 相册 / 目录共用） ===== */
+.footer a,
+#album a,
+.toc a {
+    color: #e2a75e;
+    text-decoration: none;
+}
+
+.footer a:hover,
+.toc a:hover,
+.viewer a:hover {
+    text-decoration: underline;
+}
+
+/* ===== 11. 公用：列表去圆点去缩进（导航 / 相册 / 下拉菜单 / 名单共用） ===== */
+.nav,
+#album,
+.subnav,
+.hero-names {
+    list-style: none;
+    padding-left: 0;
+}
+
+/* ===== 12. 公用：羊皮卷卡片（版心 / 投票区 / 新闻正文共用） ===== */
+.container,
+.order,
+article {
+    background: #211912;                /* 羊皮卷暗底 */
+    border: 1px solid #3f2d1b;          /* 暗金细边框 */
+    border-radius: 8px;
+}
+
+/* 卡片投影：.container / .order 一致；article 的投影更浅，仍留在 new.css */
+.container,
+.order {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
 }

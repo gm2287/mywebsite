@@ -1,10 +1,10 @@
-/* ============================================================
+/* 
    news.html · 三国快报页面专属样式（css/new.css）
    只放新闻页版式；通用底色/导航/标题见 style.css
    引用顺序：style.css → new.css
-   ============================================================ */
+  */
 
-/* ===== 1. 版式补充（通用 body 版心由 style.css 提供） ===== */
+/*  1. 版式补充（通用 body 版心由 style.css 提供）  */
 
 /* 标题/导航浮动行的下方再开始正文 */
 .page-head {
@@ -55,23 +55,13 @@ h2 {
     padding-left: 20px;
 }
 
-.toc a {
-    color: #e2a75e;                     /* 鎏金链接 */
-    text-decoration: none;
-}
+/* 鎏金链接、去下划线、悬停下划线由 style.css「公用链接」提供 */
 
-.toc a:hover {
-    text-decoration: underline;
-}
-
-/* ===== 4. 新闻正文卡片：羊皮卷暗底 ===== */
+/* ===== 4. 新闻正文卡片（底色 / 边框 / 圆角由 style.css「公用卡片」提供） ===== */
 article {
-    background: #211912;
     padding: 20px 22px;
-    border: 1px solid #3f2d1b;
-    border-radius: 8px;
     margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);   /* 本页投影更浅，保留 */
     color: #e8dcc4;
 }
 
@@ -92,22 +82,4 @@ dt {
 dd {
     margin-left: 20px;
     color: #d8c9ac;                     /* 次级竹简色 */
-}
-
-/* ===== 6. 页脚（补充间距，基础配色见 style.css） ===== */
-.footer {
-    margin-top: 30px;
-    padding-top: 15px;
-    border-top: 1px solid #3f2d1b;
-    text-align: center;
-}
-
-.footer a {
-    color: #e2a75e;                     /* 鎏金链接 */
-    text-decoration: none;
-    margin: 0 10px;
-}
-
-.footer a:hover {
-    text-decoration: underline;
 }

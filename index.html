@@ -163,10 +163,9 @@
             />
             <a href="#hero-diaochan">貂蝉 · 群</a>
           </li>
-          <!-- 共 8 项：ph1~ph8 仅作加载时的势力底色 -->
         </ul>
 
-        <!-- 点击放大：全屏查看层（纯 CSS :target 实现，无需 JS） -->
+        <!-- 点击放大：全屏查看层 CSS :target 实现 -->
         <figure class="viewer" id="view-caocao">
           <img src="images/hero-caocao.jpg" alt="三国杀武将曹操形象" />
           <figcaption>
@@ -214,7 +213,7 @@
           </figcaption>
         </figure>
       </main>
-      <!-- 侧边介绍栏 -->
+      <!-- 侧边介绍栏：包含三国的势力和 -->
       <aside>
         <h3>四大势力</h3>
         <ul>
@@ -307,7 +306,7 @@
 
     <!-- 投票区：为您心仪的武将投上一票吧 -->
     <!-- 武将人气投票：form 保证提交/重置按钮生效 -->
-    <form class="order" action="#" method="post">
+    <form class="order" action="#" method="post" onsubmit="alert('提交成功！'); return false;">
       <h2>武将人气投票</h2>
 
       <p class="field">

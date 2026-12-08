@@ -1,8 +1,6 @@
-/* ============================================================
+/* 
    hero.html · 武将详情页面专属样式（css/hero.html 专用）
    通用主题配色见 style.css；
-   #hero-list 为后续 JS 动态渲染武将卡片预留的容器，
-   届时卡片样式（武将立绘 + 名称 + 势力标签）写在这里。
    引用顺序：style.css → hero.css
    ============================================================ */
 
@@ -24,15 +22,14 @@
     position: relative;
 }
 
-/* 下拉菜单：默认隐藏，绝对定位在「武将详情」正下方 */
+/* 下拉菜单：默认隐藏，绝对定位在「武将详情」正下方
+   去圆点、去缩进由 style.css「公用列表重置」提供 */
 .subnav {
     display: none;                      /* 其他时候隐藏 */
     position: absolute;
     top: 100%;                          /* 紧贴导航项下边缘 */
     left: 0;
     margin: 0;
-    padding-left: 0;
-    list-style: none;
     min-width: 130px;                   /* 比导航项略宽，容纳四个字 */
     background: #211912;                /* 羊皮卷暗底 */
     border: 1px solid #3f2d1b;
@@ -53,11 +50,9 @@
     margin: 0;
 }
 
+/* display:block / 去下划线 / 竹简浅字由 style.css「公用链接基础」提供 */
 .subnav a {
-    display: block;
     padding: 8px 14px;
-    text-decoration: none;
-    color: #e8dcc4;                     /* 竹简浅字 */
     white-space: nowrap;                /* 防止文字换行 */
 }
 
@@ -66,15 +61,14 @@
     color: #e2a75e;                     /* 鎏金字 */
 }
 
-/* 每个势力项左侧用对应的势力色竖条，一眼区分 */
-.subnav .wei a { border-left: 4px solid #1e40af; }   /* 魏：藏蓝 */
-.subnav .shu a { border-left: 4px solid #dc2626; }   /* 蜀：赤红 */
-.subnav .wu  a { border-left: 4px solid #16a34a; }   /* 吴：翠绿 */
-.subnav .qun a { border-left: 4px solid #d97706; }   /* 群：土黄 */
+/* 每个势力项左侧用对应的势力色竖条，一眼区分（色值取自 style.css 变量） */
+.subnav .wei a { border-left: 4px solid var(--wei); }
+.subnav .shu a { border-left: 4px solid var(--shu); }
+.subnav .wu  a { border-left: 4px solid var(--wu); }
+.subnav .qun a { border-left: 4px solid var(--qun); }
 
-/* ===== 2. 势力分区标题：鎏金小标题 ===== */
+/* ===== 2. 势力分区标题（鎏金色由 style.css 统一提供） ===== */
 h3 {
-    color: #e2a75e;
     margin-bottom: 8px;
 }
 
@@ -86,9 +80,7 @@ section[id] {
 
 /* ===== 3. 武将名单 ===== */
 .hero-names {
-    list-style: none;
-    padding-left: 0;
-    margin: 0;
+    margin: 0;                          /* 去圆点、去缩进由 style.css「公用列表重置」提供 */
 }
 
 .hero-names li {
@@ -96,10 +88,3 @@ section[id] {
     border-bottom: 1px dashed #3f2d1b;  /* 暗金虚线分隔 */
 }
 
-/* ===== 4. JS 卡片容器占位（后续渲染武将卡片时使用） ===== */
-#hero-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 16px 0;
-}
