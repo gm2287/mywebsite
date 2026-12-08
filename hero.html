@@ -13,7 +13,15 @@
     <nav>
       <ul class="nav">
         <li><a href="index.html">首页</a></li>
-        <li class="active"><a href="hero.html">武将详情</a></li>
+        <li class="active"><a href="hero.html">武将详情</a>
+            <!-- 二级导航：默认隐藏，鼠标滑过「武将详情」时显示 -->
+            <ul class="subnav">
+                <li class="wei"><a href="#wei">魏国武将</a></li>
+                <li class="shu"><a href="#shu">蜀国武将</a></li>
+                <li class="wu"><a href="#wu">吴国武将</a></li>
+                <li class="qun"><a href="#qun">群雄武将</a></li>
+            </ul>
+        </li>
         <li><a href="news.html">三国快报</a></li>
         <li><a href="about.html">关于本站</a></li>
       </ul>
@@ -21,8 +29,48 @@
     <div class="container">
         <main>
             <h2>武将列表</h2>
+
             <div id="hero-list"></div>
-            <p>相关武将内容，敬请期待。</p>
+
+            <!-- 魏国 -->
+            <section id="wei">
+                <h3>魏国武将</h3>
+                <ul class="hero-names">
+                    <li><span class="tag wei">魏</span> 曹操 —— 魏武帝</li>
+                    <li><span class="tag wei">魏</span> 司马懿 —— 狼顾之鬼</li>
+                    <li><span class="tag wei">魏</span> 郭嘉 —— 早终的先知</li>
+                </ul>
+            </section>
+
+            <!-- 蜀国 -->
+            <section id="shu">
+                <h3>蜀国武将</h3>
+                <ul class="hero-names">
+                    <li><span class="tag shu">蜀</span> 刘备 —— 乱世的枭雄</li>
+                    <li><span class="tag shu">蜀</span> 关羽 —— 美髯公</li>
+                    <li><span class="tag shu">蜀</span> 诸葛亮 —— 迟暮的丞相</li>
+                </ul>
+            </section>
+
+            <!-- 吴国 -->
+            <section id="wu">
+                <h3>吴国武将</h3>
+                <ul class="hero-names">
+                    <li><span class="tag wu">吴</span> 孙权 —— 年轻的贤王</li>
+                    <li><span class="tag wu">吴</span> 周瑜 —— 大都督</li>
+                    <li><span class="tag wu">吴</span> 黄盖 —— 轻身为国</li>
+                </ul>
+            </section>
+
+            <!-- 群雄 -->
+            <section id="qun">
+                <h3>群雄武将</h3>
+                <ul class="hero-names">
+                    <li><span class="tag qun">群</span> 吕布 —— 武的化身</li>
+                    <li><span class="tag qun">群</span> 貂蝉 —— 绝世舞姬</li>
+                    <li><span class="tag qun">群</span> 华佗 —— 神医</li>
+                </ul>
+            </section>
         </main>
         
    </div>

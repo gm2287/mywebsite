@@ -6,7 +6,97 @@
    引用顺序：style.css → hero.css
    ============================================================ */
 
-/* 武将卡片容器：先用弹性布局占位，等渲染代码就绪后微调 */
+
+/* ===== 1. 二级导航：滑过「武将详情」时出现的下拉菜单 ===== */
+
+/* .nav 的 overflow:hidden 会裁掉下拉菜单，改为可见 + 用 ::after 清浮动 */
+.nav {
+    overflow: visible;
+}
+.nav::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* 每个导航项作为下拉菜单的定位基准 */
+.nav li {
+    position: relative;
+}
+
+/* 下拉菜单：默认隐藏，绝对定位在「武将详情」正下方 */
+.subnav {
+    display: none;                      /* 其他时候隐藏 */
+    position: absolute;
+    top: 100%;                          /* 紧贴导航项下边缘 */
+    left: 0;
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+    min-width: 130px;                   /* 比导航项略宽，容纳四个字 */
+    background: #211912;                /* 羊皮卷暗底 */
+    border: 1px solid #3f2d1b;
+    border-radius: 6px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+    z-index: 100;                       /* 盖在正文内容上方 */
+}
+
+/* 鼠标滑过「武将详情」所在导航项时显示 */
+.nav li:hover .subnav {
+    display: block;
+}
+
+/* 下拉项：竖排铺满菜单宽度 */
+.subnav li {
+    float: none;                        /* 取消主导航的横向浮动 */
+    width: 100%;
+    margin: 0;
+}
+
+.subnav a {
+    display: block;
+    padding: 8px 14px;
+    text-decoration: none;
+    color: #e8dcc4;                     /* 竹简浅字 */
+    white-space: nowrap;                /* 防止文字换行 */
+}
+
+.subnav a:hover {
+    background: #3d2314;                /* 悬停暗金底 */
+    color: #e2a75e;                     /* 鎏金字 */
+}
+
+/* 每个势力项左侧用对应的势力色竖条，一眼区分 */
+.subnav .wei a { border-left: 4px solid #1e40af; }   /* 魏：藏蓝 */
+.subnav .shu a { border-left: 4px solid #dc2626; }   /* 蜀：赤红 */
+.subnav .wu  a { border-left: 4px solid #16a34a; }   /* 吴：翠绿 */
+.subnav .qun a { border-left: 4px solid #d97706; }   /* 群：土黄 */
+
+/* ===== 2. 势力分区标题：鎏金小标题 ===== */
+h3 {
+    color: #e2a75e;
+    margin-bottom: 8px;
+}
+
+/* 点击锚点跳转时，给目标区留出一点上方空隙 */
+section[id] {
+    scroll-margin-top: 16px;
+    margin-bottom: 28px;
+}
+
+/* ===== 3. 武将名单 ===== */
+.hero-names {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.hero-names li {
+    padding: 6px 10px;
+    border-bottom: 1px dashed #3f2d1b;  /* 暗金虚线分隔 */
+}
+
+/* ===== 4. JS 卡片容器占位（后续渲染武将卡片时使用） ===== */
 #hero-list {
     display: flex;
     flex-wrap: wrap;
