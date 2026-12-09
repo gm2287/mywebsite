@@ -31,7 +31,7 @@
     margin: 0;
     min-width: 130px;                   /* 比导航项略宽，容纳四个字 */
     background: #211912;                /* 羊皮卷暗底 */
-    border: 1px solid #3f2d1b;
+    border: 1px solid var(--line);
     border-radius: 6px;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
     z-index: 100;                       /* 盖在正文内容上方 */
@@ -56,8 +56,8 @@
 }
 
 .subnav a:hover {
-    background: #3d2314;                /* 悬停暗金底 */
-    color: #e2a75e;                     /* 鎏金字 */
+    background: var(--hover-bg);                /* 悬停暗金底 */
+    color: var(--gold);                     /* 鎏金字 */
 }
 
 /* 每个势力项左侧用对应的势力色竖条，一眼区分（色值取自 style.css 变量） */
@@ -84,6 +84,6 @@ section[id] {
 
 .hero-names li {
     padding: 6px 10px;
-    border-bottom: 1px dashed #3f2d1b;  /* 暗金虚线分隔 */
+    border-bottom: 1px dashed var(--line);  /* 暗金虚线分隔 */
 }
 

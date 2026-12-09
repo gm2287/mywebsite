@@ -15,7 +15,7 @@ aside {
     float: right;
     width: 220px;
     background: #2a2013;                /* 略浅一档的羊皮卷 */
-    border: 1px solid #3f2d1b;
+    border: 1px solid var(--line);
     border-radius: 8px;
     padding: 12px;
 }
@@ -59,7 +59,7 @@ aside {
 #album a {
     font-size: 14px;            /* 仅本页字号不同 */
 }
-#album a:visited { color: #b3a488; }
+#album a:visited { color: var(--visited); }   /* 见 style.css「公用已访问链接」 */
 #album a:hover { color: #ff9d4d; }   /* 悬停烽火橙 */
 
 /* 悬停缩略图微微提亮，暗示可点 */
@@ -76,7 +76,7 @@ aside {
     width: 260px;
     height: auto;
     margin-bottom: 8px;
-    border: 2px solid #e2a75e;          /* 鎏金描边 */
+    border: 2px solid var(--gold);          /* 鎏金描边 */
     border-radius: 6px;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
     z-index: 50;
@@ -108,13 +108,13 @@ aside {
     max-width: 95vw;
     max-height: 85vh;
     object-fit: contain;
-    border: 2px solid #e2a75e;          /* 鎏金画框 */
+    border: 2px solid var(--gold);          /* 鎏金画框 */
     border-radius: 6px;
 }
 
 .viewer figcaption {
     margin-top: 12px;
-    color: #e2a75e;                     /* 鎏金说明文字 */
+    color: var(--gold);                     /* 鎏金说明文字 */
 }
 
 /* 关闭链接：悬停下划线由 style.css「公用链接」提供 */
@@ -136,7 +136,7 @@ aside {
     vertical-align: middle;
     width: 80px;
     text-align: right;                  /* 冒号成一条竖线 */
-    color: #e8dcc4;
+    color: var(--paper);
 }
 
 .order .field { margin: 0 0 14px; }
@@ -148,8 +148,8 @@ aside {
     width: 240px;
     margin-left: 0;
     padding: 6px 10px;
-    background: #17110b;
-    color: #e8dcc4;
+    background: var(--ink);
+    color: var(--paper);
     border: 1px solid #46331f;
     border-radius: 4px;
 }
@@ -157,12 +157,12 @@ aside {
 /* 聚焦时鎏金描边 */
 .order input:focus,
 .order select:focus {
-    border-color: #e2a75e;
+    border-color: var(--gold);
     outline: none;
 }
 
 /* 下拉分组标题（魏国/蜀国/吴国/群雄） */
-.order optgroup { color: #e2a75e; }
+.order optgroup { color: var(--gold); }
 
 /* 按钮：提交 = 鎏金实心，重填 = 鎏金描边空心 */
 .order button {
@@ -183,7 +183,7 @@ aside {
 
 .order button[type="reset"] {
     background: transparent;
-    border-color: #e2a75e;              /* 鎏金描边 */
-    color: #e2a75e;
+    border-color: var(--gold);              /* 鎏金描边 */
+    color: var(--gold);
 }
-.order button[type="reset"]:hover { background: #3d2314; }
+.order button[type="reset"]:hover { background: var(--hover-bg); }

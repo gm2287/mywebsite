@@ -13,19 +13,28 @@
    （index.css / new.css / about.css / hero.css）
     */
 
-/* ===== 0. 公用配色变量（四大势力色，全站统一在此定义） ===== */
+/* ===== 0. 公用配色变量（全站主题色，统一在此定义） ===== */
 :root {
+    /* 四大势力色 */
     --wei: #1e40af;   /* 魏：藏蓝 */
     --shu: #dc2626;   /* 蜀：赤红 */
     --wu: #16a34a;    /* 吴：翠绿 */
     --qun: #d97706;   /* 群：土黄 */
+
+    /* 主题色（跨文件高频使用，抽成变量避免反复写字面值） */
+    --gold: #e2a75e;       /* 鎏金：标题、链接、点缀 */
+    --paper: #e8dcc4;      /* 竹简泛黄：正文文字 */
+    --ink: #17110b;        /* 暗夜墨色：页面底色 */
+    --hover-bg: #3d2314;   /* 悬停暗金底 */
+    --line: #3f2d1b;       /* 暗金细边框 */
+    --visited: #b3a488;    /* 已访问链接：褪色竹简 */
 }
 
 /* ===== 1. 全局：底色、文字、版心 ===== */
 body {
     font-family: "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
-    color: #e8dcc4;                     /* 竹简泛黄：正文文字 */
-    background: #17110b;                /* 暗夜墨色：页面底色 */
+    color: var(--paper);                     /* 竹简泛黄：正文文字 */
+    background: var(--ink);                /* 暗夜墨色：页面底色 */
     line-height: 1.8;
     max-width: 900px;                   /* 窄栏版心，内容居中 */
     margin: 0 auto;
@@ -37,7 +46,7 @@ body {
 h1,
 h2,
 h3 {
-    color: #e2a75e;
+    color: var(--gold);
 }
 
 h1 {
@@ -71,7 +80,7 @@ caption {
 .subnav a {
     display: block;                     /* 整块可点，热区更高 */
     text-decoration: none;
-    color: #e8dcc4;                     /* 竹简浅字 */
+    color: var(--paper);                     /* 竹简浅字 */
 }
 
 .nav a {
@@ -79,7 +88,7 @@ caption {
     padding: 10px 0;
 }
 
-.nav a:visited { color: #b3a488; }      /* 已访问：褪色竹简 */
+.nav a:visited { color: var(--visited); }   /* 已访问：褪色竹简，见公用组 */
 .nav a:hover  { background: #b91c1c; color: #fff; }   /* 烽火红 */
 .nav a:active { background: #8f1414; color: #fff; }
 
@@ -116,7 +125,7 @@ td {
 
 th {
     background: #312313;                /* 表头/行表头：暗羊皮卷底 */
-    color: #e8dcc4;
+    color: var(--paper);
 }
 
 tbody tr:nth-child(even) {              /* 偶数行浅底 = 斑马纹 */
@@ -124,7 +133,7 @@ tbody tr:nth-child(even) {              /* 偶数行浅底 = 斑马纹 */
 }
 
 tbody tr:hover {                        /* 悬停行提亮 */
-    background: #3d2314;
+    background: var(--hover-bg);
 }
 
 tfoot td {
@@ -134,8 +143,8 @@ tfoot td {
 
 /* 武将档案表增强：表头鎏金字 */
 .spec thead th {
-    background: #3d2314;
-    color: #e2a75e;
+    background: var(--hover-bg);
+    color: var(--gold);
 }
 
 /* ===== 6. 四大势力小标签（沿用三国杀官方势力配色） ===== */
@@ -163,18 +172,18 @@ tfoot td {
 .back-top a {
     display: inline-block;
     padding: 5px 16px;
-    border: 1px solid #e2a75e;          /* 鎏金描边圆角胶囊 */
+    border: 1px solid var(--gold);          /* 鎏金描边圆角胶囊 */
     border-radius: 16px;
     color: #ff9d4d;                     /* 烽火橙 */
     text-decoration: none;
     font-size: 13px;
 }
 
-.back-top a:hover { background: #3d2314; }   /* 悬停暗金底 */
+.back-top a:hover { background: var(--hover-bg); }   /* 悬停暗金底 */
 
 /* ===== 8. 通用提交按钮 ===== */
 form button[type="submit"] {
-    background: #e2a75e;                /* 鎏金 */
+    background: var(--gold);                /* 鎏金 */
     color: #fff;
     border: none;
     border-radius: 4px;
@@ -189,7 +198,7 @@ footer {
     clear: both;
     margin-top: 30px;
     padding: 15px 0 16px;
-    border-top: 1px solid #3f2d1b;
+    border-top: 1px solid var(--line);
     text-align: center;
     color: #a89877;
 }
@@ -203,7 +212,7 @@ footer {
 .footer a,
 #album a,
 .toc a {
-    color: #e2a75e;
+    color: var(--gold);
     text-decoration: none;
 }
 
@@ -211,6 +220,12 @@ footer {
 .toc a:hover,
 .viewer a:hover {
     text-decoration: underline;
+}
+
+/* 已访问链接：导航 / 相册共用褪色竹简色 */
+.nav a:visited,
+#album a:visited {
+    color: var(--visited);
 }
 
 /* ===== 11. 公用：列表去圆点去缩进（导航 / 相册 / 下拉菜单 / 名单共用） ===== */
@@ -227,7 +242,7 @@ footer {
 .order,
 article {
     background: #211912;                /* 羊皮卷暗底 */
-    border: 1px solid #3f2d1b;          /* 暗金细边框 */
+    border: 1px solid var(--line);          /* 暗金细边框 */
     border-radius: 8px;
 }
 
@@ -235,4 +250,14 @@ article {
 .container,
 .order {
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== 13. 公用：武将语音播放条（hero 武将名单共用） ===== */
+/* 用 <audio controls> 原生控件，纯 HTML，不需要 JS 控制播放 */
+.hero-names audio {
+    width: 150px;                       /* 收窄，避免撑满整行 */
+    height: 32px;                       /* 缩小原生控件；若显示被裁切就删掉这行 */
+    margin-left: 8px;
+    vertical-align: middle;             /* 和左侧武将名垂直居中对齐 */
+    color-scheme: dark;                 /* 让原生控件跟随页面的暗色主题 */
 }

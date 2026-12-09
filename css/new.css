@@ -27,7 +27,7 @@ h2 {
     width: 420px;
     max-width: 100%;
     height: auto;
-    border: 1px solid #3f2d1b;          /* 暗金细边框 */
+    border: 1px solid var(--line);          /* 暗金细边框 */
     padding: 4px;
     border-radius: 5px;
     background: #211912;                /* 羊皮卷衬底 */
@@ -43,11 +43,11 @@ h2 {
 /* ===== 3. 目录：羊皮卷暗底卡片 ===== */
 .toc {
     background: #2a2013;
-    border: 1px solid #3f2d1b;
+    border: 1px solid var(--line);
     padding: 15px 20px;
     border-radius: 8px;
     margin: 25px 0;
-    color: #e8dcc4;
+    color: var(--paper);
 }
 
 .toc ul {
@@ -62,7 +62,7 @@ article {
     padding: 20px 22px;
     margin-bottom: 20px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);   /* 本页投影更浅，保留 */
-    color: #e8dcc4;
+    color: var(--paper);
 }
 
 /* ===== 5. 要点速览（时间/地点/花絮） ===== */
